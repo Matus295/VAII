@@ -1,21 +1,26 @@
 <?php
 
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \App\Models\Equipment $item */
+/** @var \Framework\Support\LinkGenerator $link */
+
+$days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatiaľ statické)
+?>
 ?>
 <nav class="breadcrumb" aria-label="Omrvinková navigácia">
     <ol>
         <li><a href="<?= $link->url('home.index') ?>">Domov</a></li>
-        <li><a href="<?= $link->url('equipment.detail') ?>">Katalóg vybavenia</a></li>
-        <li><a href="<?= $link->url('equipment.detail') ?>">Bicykle</a></li>
-        <li>Trek Marlin 7</li>
+        <li><a href="<?= $link->url('equipment.index') ?>">Katalóg vybavenia</a></li>
+        <li><?= e($item->getCategory()) ?></li>
+        <li><?= e($item->getName()) ?></li>
     </ol>
 </nav>
 
 <div class="detail-layout">
     <!-- ľavý stĺpec: informácie o vybavení -->
     <article class="detail-main">
-        <h1>Trek Marlin 7</h1>
-        <p class="detail-meta">Horský bicykel &middot; &#9733; 4,6 / 5 &middot; 12 recenzií</p>
+        <h1><?= e($item->getName()) ?></h1>
+        <p class="detail-meta"><?= e($item->getCategory()) ?> &middot; &#9733; 4,6 / 5 &middot; 12 recenzií</p>
 
         <figure class="photo photo-main">
             <figcaption>Hlavná fotografia vybavenia</figcaption>
@@ -28,20 +33,20 @@
 
         <section>
             <h2>O vybavení</h2>
-            <p>Univerzálny horský bicykel na lesné cesty aj celodenné výlety. Ľahký hliníkový rám, odpružená vidlica a hydraulické kotúčové brzdy.</p>
+            <p><?= nl2br(e($item->getDescription())) ?></p>
             <table class="params">
                 <tbody>
                     <tr>
-                        <th>Veľkosť rámu</th>
-                        <td>M</td>
+                        <th>Kategória</th>
+                        <td><?= e($item->getCategory()) ?></td>
                     </tr>
                     <tr>
-                        <th>Priemer kolies</th>
-                        <td>29&Prime;</td>
+                        <th>Cena za deň</th>
+                        <td><?= e($item->getFormattedPrice()) ?>&nbsp;&euro;</td>
                     </tr>
                     <tr>
-                        <th>Súčasť prenájmu</th>
-                        <td>Prilba a zámok</td>
+                        <th>Stav</th>
+                        <td><?= e($item->getStatusLabel()) ?></td>
                     </tr>
                     <tr>
                         <th>Miesto prevzatia</th>
@@ -135,8 +140,8 @@
     <div class="detail-side">
         <section class="card">
             <h2>Rezervácia vybavenia</h2>
-            <p class="price">18&nbsp;&euro; / deň</p>
-            <p class="note">Trek Marlin 7 &middot; veľkosť M</p>
+            <p class="price"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</p>
+            <p class="note"><?= e($item->getName()) ?></p>
             <form action="#">
                 <div class="form-row">
                     <label>Dátum od (vrátane)
@@ -153,8 +158,8 @@
                     <strong>&#10003; Voľné v zvolenom termíne</strong>
                     23.&ndash;25. 10. 2026 &middot; 3 dni vrátane začiatku a konca. Dostupnosť sa overuje pri zmene dátumov.
                 </div>
-                <p class="price-row"><span>3 dni &times; 18&nbsp;&euro; / deň</span><span>54&nbsp;&euro;</span></p>
-                <p class="price-row price-total"><span>Celková cena</span><strong>54&nbsp;&euro;</strong></p>
+                <p class="price-row"><span><?= $days ?> dni &times; <?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</span><span><?= e($item->getFormattedPrice($days)) ?>&nbsp;&euro;</span></p>
+                <p class="price-row price-total"><span>Celková cena</span><strong><?= e($item->getFormattedPrice($days)) ?>&nbsp;&euro;</strong></p>
                 <button type="submit" class="btn btn-primary btn-block">Rezervovať</button>
             </form>
             <p class="note">Po odoslaní čaká rezervácia na schválenie správcom. Prevzatie a vrátenie: Žilina.</p>

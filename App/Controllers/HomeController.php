@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Equipment;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -23,10 +24,12 @@ class HomeController extends BaseController
     }
 
     /**
-     * Displays the home page (placeholder content inside the common layout).
+     * Displays the home page with the newest available equipment loaded from the database.
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        $newest = Equipment::getAll("`status` = ?", ['available'], orderBy: '`id` desc', limit: 3);
+
+        return $this->html(compact('newest'));
     }
 }

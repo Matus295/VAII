@@ -11,7 +11,7 @@ $currentController = strtolower($_GET['c'] ?? 'home');
 // "Moje rezervácie" a "Admin" zatiaľ nemajú vlastnú stránku, preto vedú na úvodnú stránku.
 $menu = [
     ['Domov', 'home.index', 'home', ''],
-    ['Katalóg vybavenia', 'equipment.detail', 'equipment', ''],
+    ['Katalóg vybavenia', 'equipment.index', 'equipment', ''],
     ['Moje rezervácie', 'home.index', null, ''],
     ['Admin', 'home.index', null, 'muted'],
 ];
@@ -23,7 +23,7 @@ $menu = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="GearRent – požičovňa športového vybavenia">
     <meta name="author" content="Matúš Remeň">
-    <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>" type="text/css">
+    <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>?v=<?= filemtime(__DIR__ . '/../../../public/css/style.css') ?>" type="text/css">
     <title><?= App\Configuration::APP_NAME ?> – požičovňa športového vybavenia</title>
 </head>
 <body>

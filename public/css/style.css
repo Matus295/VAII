@@ -5,6 +5,7 @@
     --color-text: #222;
     --color-muted: #777;
     --color-line: #ccc;
+    --color-subtle-line: #e6e6e6;
     --color-border: #888;
     --color-bg: #fff;
     --color-soft: #f4f4f4;
@@ -721,5 +722,242 @@ th, td {
 @media (min-width: 992px) {
     .detail-layout {
         grid-template-columns: 2fr 1fr;
+    }
+}
+
+
+
+/* ==========================================================================
+   6. STRÁNKY S DATABÁZOU: ÚVOD, KATALÓG, FORMULÁR
+   ========================================================================== */
+
+/* --- 6.1 spoločné prvky -------------------------------------------------- */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-s) var(--spacing-m);
+    margin-bottom: var(--spacing-m);
+
+    h1, h2 {
+        margin: 0;
+    }
+}
+
+.badge {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border: 1px solid var(--color-border);
+    font-size: .8rem;
+}
+
+.badge-off {
+    background-color: var(--color-busy);
+}
+
+.btn-sm {
+    padding: .3rem .65rem;
+    font-size: .85rem;
+}
+
+/* --- 6.2 úvodná stránka -------------------------------------------------- */
+.hero {
+    margin-bottom: var(--spacing-l);
+    padding: var(--spacing-l) var(--spacing-m);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-soft);
+
+    p {
+        max-width: 40rem;
+    }
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    margin-top: var(--spacing-m);
+}
+
+.card-grid {
+    display: grid;
+    gap: var(--spacing-m);
+    margin-bottom: var(--spacing-l);
+}
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+
+    .photo {
+        aspect-ratio: 16 / 9;
+        margin-bottom: .75rem;
+    }
+
+    h3 {
+        margin-bottom: .25rem;
+    }
+
+    .btn {
+        margin-top: auto;
+    }
+}
+
+.price-small {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.steps {
+    display: grid;
+    gap: var(--spacing-m);
+
+    li {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+}
+
+/* --- 6.3 katalóg: tabuľka (na mobile sa riadky zobrazia ako karty) ------- */
+.items-table {
+    caption {
+        padding-bottom: var(--spacing-s);
+        text-align: left;
+    }
+
+    tbody tr + tr td {
+        border-top: 1px solid var(--color-subtle-line);
+    }
+
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    tr {
+        display: block;
+        margin-bottom: var(--spacing-m);
+        border: 1px solid var(--color-subtle-line);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-m);
+        border-bottom: 1px solid var(--color-subtle-line);
+    }
+
+    td:last-child {
+        border-bottom: 0;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-size: .85rem;
+        color: var(--color-muted);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--spacing-s);
+
+        form {
+            margin: 0;
+        }
+    }
+}
+
+.items-table tbody tr + tr > td {
+    border-top: 1px solid #e6e6e6;
+}
+
+/* --- 6.4 formulár -------------------------------------------------------- */
+.form-card {
+    max-width: 40rem;
+}
+
+.form-errors {
+    margin-bottom: var(--spacing-m);
+    padding: .75rem;
+    border: 1px solid var(--color-text);
+    background-color: var(--color-soft);
+    font-size: .9rem;
+
+    li {
+        margin-top: .25rem;
+    }
+
+    li::before {
+        content: "\2022\00a0";
+    }
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+}
+
+/* --- databázové stránky: 576 px a viac ----------------------------------- */
+@media (min-width: 576px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .items-table {
+        thead {
+            position: static;
+            width: auto;
+            height: auto;
+            overflow: visible;
+            clip-path: none;
+        }
+
+        tr {
+            display: table-row;
+            margin-bottom: 0;
+            border: 0;
+            border-bottom: 1px solid var(--color-subtle-line);
+        }
+
+        td {
+            display: table-cell;
+            border-bottom: 1px solid var(--color-subtle-line);
+        }
+
+        td::before {
+            content: none;
+        }
+
+        .actions {
+            justify-content: flex-start;
+        }
+    }
+}
+
+/* --- databázové stránky: 768 px a viac ----------------------------------- */
+@media (min-width: 768px) {
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero {
+        padding: 2rem;
+    }
+}
+
+/* --- databázové stránky: 992 px a viac ----------------------------------- */
+@media (min-width: 992px) {
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
