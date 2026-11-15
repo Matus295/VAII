@@ -1,6 +1,7 @@
 <?php
 
 /** @var \App\Models\Equipment[] $newest */
+/** @var \App\Models\Category[] $categories category id => Category */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 <section class="hero">
@@ -27,7 +28,7 @@
             <?php foreach ($newest as $item) { ?>
                 <article class="card item-card">
                     <figure class="photo"><figcaption><?= e($item->getName()) ?></figcaption></figure>
-                    <p class="note"><?= e($item->getCategory()) ?></p>
+                    <p class="note"><?= e($categories[$item->getCategoryId()]->getName()) ?></p>
                     <h3><?= e($item->getName()) ?></h3>
                     <p class="price-small"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</p>
                     <a class="btn" href="<?= $link->url('equipment.detail', ['id' => $item->getId()]) ?>">Zobraziť detail</a>

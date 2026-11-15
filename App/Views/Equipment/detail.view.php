@@ -2,6 +2,7 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Equipment $item */
+/** @var \App\Models\Category|null $category */
 /** @var \Framework\Support\LinkGenerator $link */
 
 $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatiaľ statické)
@@ -11,7 +12,7 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
     <ol>
         <li><a href="<?= $link->url('home.index') ?>">Domov</a></li>
         <li><a href="<?= $link->url('equipment.index') ?>">Katalóg vybavenia</a></li>
-        <li><?= e($item->getCategory()) ?></li>
+        <li><?php if ($category !== null) { ?><a href="<?= $link->url('category.detail', ['id' => $category->getId()]) ?>"><?= e($category->getName()) ?></a><?php } ?></li>
         <li><?= e($item->getName()) ?></li>
     </ol>
 </nav>
@@ -20,7 +21,7 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
     <!-- ľavý stĺpec: informácie o vybavení -->
     <article class="detail-main">
         <h1><?= e($item->getName()) ?></h1>
-        <p class="detail-meta"><?= e($item->getCategory()) ?> &middot; &#9733; 4,6 / 5 &middot; 12 recenzií</p>
+        <p class="detail-meta"><?= e($category?->getName()) ?> &middot; &#9733; 4,6 / 5 &middot; 12 recenzií</p>
 
         <figure class="photo photo-main">
             <figcaption>Hlavná fotografia vybavenia</figcaption>
@@ -38,7 +39,7 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
                 <tbody>
                     <tr>
                         <th>Kategória</th>
-                        <td><?= e($item->getCategory()) ?></td>
+                        <td><?= e($category?->getName()) ?></td>
                     </tr>
                     <tr>
                         <th>Cena za deň</th>

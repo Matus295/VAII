@@ -8,27 +8,28 @@ use Framework\Core\Model;
  * Class Equipment
  * Model of one piece of rental equipment (table `equipment`).
  *
- * Column names are mapped by SnakeConventions (price_per_day <-> pricePerDay).
+ * Column names are mapped by SnakeConventions (price_per_day <-> pricePerDay, category_id <-> categoryId).
+ * Relation: every Equipment belongs to one Category (N:1), see the foreign key `category_id`.
  *
  * @package App\Models
  */
 class Equipment extends Model
 {
-    /** Allowed categories (stored in the DB as text). */
-    public const CATEGORIES = ['Bicykle', 'Zimné športy', 'Vodné športy', 'Kemping'];
-
     /** Allowed statuses (value stored in DB => label shown to the user). */
     public const STATUSES = [
         'available' => 'Dostupné',
         'maintenance' => 'V údržbe',
     ];
 
-    /** Attributes which can be set from a form by setFromRequest(). */
-    protected static ?array $fillable = ['name', 'category', 'description', 'pricePerDay', 'status'];
+    /**
+     * Attributes which can be set from a form by setFromRequest().
+     * The foreign key `categoryId` is intentionally missing: the controller sets and checks it explicitly.
+     */
+    protected static ?array $fillable = ['name', 'description', 'pricePerDay', 'status'];
 
     protected ?int $id = null;
+    protected ?int $categoryId = null; // foreign key -> categories.id (relation Category 1:N Equipment)
     protected ?string $name = null;
-    protected ?string $category = null;
     protected ?string $description = null;
     protected ?string $pricePerDay = null; // DECIMAL columns are loaded as strings
     protected ?string $status = 'available';
@@ -48,14 +49,22 @@ class Equipment extends Model
         $this->name = $name;
     }
 
-    public function getCategory(): ?string
+    public function getCategoryId(): ?int
     {
-        return $this->category;
+        return $this->categoryId;
     }
 
-    public function setCategory(?string $category): void
+    public function setCategoryId(?int $categoryId): void
     {
-        $this->category = $category;
+        $this->categoryId = $categoryId;
+    }
+
+    /**
+     * The category this equipment belongs to (the "1" side of the 1:N relation).
+     */
+    public function getCategory(): ?Category
+    {
+        return $this->categoryId === null ? null : Category::getOne($this->categoryId);
     }
 
     public function getDescription(): ?string

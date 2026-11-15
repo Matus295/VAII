@@ -65,6 +65,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 .nav-toggle:focus-visible + .nav-burger {
     outline: 3px solid var(--color-dark);
@@ -144,6 +145,7 @@ label {
 }
 
 input,
+select,
 textarea {
     display: block;
     width: 100%;

@@ -1,6 +1,7 @@
 <?php
 
 /** @var \App\Models\Equipment[] $items */
+/** @var \App\Models\Category[] $categories category id => Category */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
     <div class="page-header">
@@ -26,7 +27,7 @@
         <?php foreach ($items as $item) { ?>
             <tr>
                 <td data-label="Názov"><strong><?= e($item->getName()) ?></strong></td>
-                <td data-label="Kategória"><?= e($item->getCategory()) ?></td>
+                <td data-label="Kategória"><?= e($categories[$item->getCategoryId()]->getName()) ?></td>
                 <td data-label="Cena za deň"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro;</td>
                 <td data-label="Stav">
                     <span class="badge <?= $item->getStatus() === 'available' ? '' : 'badge-off' ?>"><?= e($item->getStatusLabel()) ?></span>

@@ -2,6 +2,7 @@
 
 /** @var \App\Models\Equipment $item */
 /** @var string[] $errors */
+/** @var \App\Models\Category[] $categories category id => Category */
 /** @var \Framework\Support\LinkGenerator $link */
 
 $isNew = $item->getId() === null;
@@ -36,12 +37,13 @@ $isNew = $item->getId() === null;
         </label>
 
         <label>Kategória
-            <select name="category" required>
+            <select name="categoryId" required>
                 <option value="">– vyberte –</option>
-                <?php foreach (\App\Models\Equipment::CATEGORIES as $category) { ?>
-                    <option value="<?= e($category) ?>" <?= $item->getCategory() === $category ? 'selected' : '' ?>><?= e($category) ?></option>
+                <?php foreach ($categories as $category) { ?>
+                    <option value="<?= $category->getId() ?>" <?= $item->getCategoryId() === $category->getId() ? 'selected' : '' ?>><?= e($category->getName()) ?></option>
                 <?php } ?>
             </select>
+            <span class="note">Chýba kategória? <a href="<?= $link->url('category.add') ?>">Pridať kategóriu</a></span>
         </label>
 
         <label>Popis (nepovinné)

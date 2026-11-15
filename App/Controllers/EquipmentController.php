@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Category;
 use App\Models\Equipment;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
@@ -30,8 +31,9 @@ class EquipmentController extends BaseController
     public function index(Request $request): Response
     {
         $items = Equipment::getAll(orderBy: '`name` asc');
+        $categories = Category::getAllIndexed();
 
-        return $this->html(compact('items'));
+        return $this->html(compact('items', 'categories'));
     }
 
     /**
@@ -40,19 +42,25 @@ class EquipmentController extends BaseController
     public function detail(Request $request): Response
     {
         $item = $this->findItem($request);
+        $category = $item->getCategory();
 
-        return $this->html(compact('item'));
+        return $this->html(compact('item', 'category'));
     }
 
     /**
-     * CREATE: shows an empty form.
+     * CREATE: shows an empty form. The category can be preselected by the URL parameter categoryId.
      */
     public function add(Request $request): Response
     {
         $item = new Equipment();
+        $categoryId = (int)$request->value('categoryId');
+        if ($categoryId > 0) {
+            $item->setCategoryId($categoryId);
+        }
         $errors = [];
+        $categories = Category::getAllIndexed();
 
-        return $this->html(compact('item', 'errors'), 'form');
+        return $this->html(compact('item', 'errors', 'categories'), 'form');
     }
 
     /**
@@ -62,8 +70,9 @@ class EquipmentController extends BaseController
     {
         $item = $this->findItem($request);
         $errors = [];
+        $categories = Category::getAllIndexed();
 
-        return $this->html(compact('item', 'errors'), 'form');
+        return $this->html(compact('item', 'errors', 'categories'), 'form');
     }
 
     /**
@@ -87,6 +96,8 @@ class EquipmentController extends BaseController
         }
 
         $item->setFromRequest($request);
+        // foreign key is set explicitly (a non-numeric value would otherwise cause a TypeError)
+        $item->setCategoryId((int)$request->post('categoryId') ?: null);
         $item->setName(trim((string)$item->getName()));
         $item->setDescription(trim((string)$item->getDescription()));
         $item->setPricePerDay(str_replace(',', '.', trim((string)$item->getPricePerDay())));
@@ -94,7 +105,9 @@ class EquipmentController extends BaseController
         $errors = $this->validate($item);
         if (!empty($errors)) {
             // form is displayed again with the entered values and error messages
-            return $this->html(compact('item', 'errors'), 'form');
+            $categories = Category::getAllIndexed();
+
+            return $this->html(compact('item', 'errors', 'categories'), 'form');
         }
 
         $item->save();
@@ -150,7 +163,7 @@ class EquipmentController extends BaseController
         } elseif (mb_strlen($item->getName()) > 100) {
             $errors[] = 'Názov môže mať najviac 100 znakov.';
         }
-        if (!in_array($item->getCategory(), Equipment::CATEGORIES, true)) {
+        if ($item->getCategoryId() === null || Category::getOne($item->getCategoryId()) === null) {
             $errors[] = 'Vyberte kategóriu zo zoznamu.';
         }
         if (mb_strlen($item->getDescription()) > 2000) {

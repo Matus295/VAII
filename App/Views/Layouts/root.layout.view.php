@@ -12,6 +12,7 @@ $currentController = strtolower($_GET['c'] ?? 'home');
 $menu = [
     ['Domov', 'home.index', 'home', ''],
     ['Katalóg vybavenia', 'equipment.index', 'equipment', ''],
+    ['Kategórie', 'category.index', 'category', ''],
     ['Moje rezervácie', 'home.index', null, ''],
     ['Admin', 'home.index', null, 'muted'],
 ];

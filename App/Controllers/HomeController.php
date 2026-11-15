@@ -6,6 +6,7 @@ use App\Models\Equipment;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Models\Category;
 
 /**
  * Class HomeController
@@ -29,7 +30,8 @@ class HomeController extends BaseController
     public function index(Request $request): Response
     {
         $newest = Equipment::getAll("`status` = ?", ['available'], orderBy: '`id` desc', limit: 3);
+        $categories = Category::getAllIndexed();
 
-        return $this->html(compact('newest'));
+        return $this->html(compact('newest', 'categories'));
     }
 }
