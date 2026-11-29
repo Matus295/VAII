@@ -1,5 +1,8 @@
 <?php
 
+// The bundled framework has implicit nullable parameters deprecated in PHP 8.4.
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 // Require the class loader to enable automatic loading of classes
 require __DIR__ . '/../Framework/ClassLoader.php';
 

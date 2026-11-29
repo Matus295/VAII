@@ -1,7 +1,9 @@
-version: '3'
 services:
   web:
     image: ghcr.io/thevajko/vaii-web-server:main
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       - APACHE_DOCUMENT_ROOT=/var/www/html/public
     volumes:
@@ -19,13 +21,20 @@ services:
       MARIADB_DATABASE: ${MARIADB_DATABASE}
       MARIADB_USER: ${MARIADB_USER}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
     ports:
       - "127.0.0.1:3306:3306"
   adminer:
     links:
       - db
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     image: adminer
     ports:
       - "127.0.0.1:8080:8080"
