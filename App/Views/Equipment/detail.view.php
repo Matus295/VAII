@@ -4,9 +4,6 @@
 /** @var \App\Models\Equipment $item */
 /** @var \App\Models\Category|null $category */
 /** @var \Framework\Support\LinkGenerator $link */
-
-$days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatiaľ statické)
-?>
 ?>
 <nav class="breadcrumb" aria-label="Omrvinková navigácia">
     <ol>
@@ -37,22 +34,22 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
             <p><?= nl2br(e($item->getDescription())) ?></p>
             <table class="params">
                 <tbody>
-                    <tr>
-                        <th>Kategória</th>
-                        <td><?= e($category?->getName()) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Cena za deň</th>
-                        <td><?= e($item->getFormattedPrice()) ?>&nbsp;&euro;</td>
-                    </tr>
-                    <tr>
-                        <th>Stav</th>
-                        <td><?= e($item->getStatusLabel()) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Miesto prevzatia</th>
-                        <td>Žilina</td>
-                    </tr>
+                <tr>
+                    <th>Kategória</th>
+                    <td><?= e($category?->getName()) ?></td>
+                </tr>
+                <tr>
+                    <th>Cena za deň</th>
+                    <td><?= e($item->getFormattedPrice()) ?>&nbsp;&euro;</td>
+                </tr>
+                <tr>
+                    <th>Stav</th>
+                    <td><?= e($item->getStatusLabel()) ?></td>
+                </tr>
+                <tr>
+                    <th>Miesto prevzatia</th>
+                    <td>Žilina</td>
+                </tr>
                 </tbody>
             </table>
         </section>
@@ -70,62 +67,62 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
             <table class="calendar">
                 <caption class="note">Kalendár obsadenosti na október 2026</caption>
                 <thead>
-                    <tr>
-                        <th>Po</th>
-                        <th>Ut</th>
-                        <th>St</th>
-                        <th>Št</th>
-                        <th>Pi</th>
-                        <th>So</th>
-                        <th>Ne</th>
-                    </tr>
+                <tr>
+                    <th>Po</th>
+                    <th>Ut</th>
+                    <th>St</th>
+                    <th>Št</th>
+                    <th>Pi</th>
+                    <th>So</th>
+                    <th>Ne</th>
+                </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="blank"></td>
-                        <td class="blank"></td>
-                        <td class="blank"></td>
-                        <td title="voľné">1</td>
-                        <td title="voľné">2</td>
-                        <td title="voľné">3</td>
-                        <td title="voľné">4</td>
-                    </tr>
-                    <tr>
-                        <td title="voľné">5</td>
-                        <td title="voľné">6</td>
-                        <td title="voľné">7</td>
-                        <td title="voľné">8</td>
-                        <td title="voľné">9</td>
-                        <td title="voľné">10</td>
-                        <td title="voľné">11</td>
-                    </tr>
-                    <tr>
-                        <td title="voľné">12</td>
-                        <td title="voľné">13</td>
-                        <td title="voľné">14</td>
-                        <td title="voľné">15</td>
-                        <td title="voľné">16</td>
-                        <td title="voľné">17</td>
-                        <td title="voľné">18</td>
-                    </tr>
-                    <tr>
-                        <td class="busy" title="obsadené">19</td>
-                        <td class="busy" title="obsadené">20</td>
-                        <td class="busy" title="obsadené">21</td>
-                        <td title="voľné">22</td>
-                        <td class="selected" title="vybrané">23</td>
-                        <td class="selected" title="vybrané">24</td>
-                        <td class="selected" title="vybrané">25</td>
-                    </tr>
-                    <tr>
-                        <td title="voľné">26</td>
-                        <td class="busy" title="obsadené">27</td>
-                        <td class="busy" title="obsadené">28</td>
-                        <td class="busy" title="obsadené">29</td>
-                        <td title="voľné">30</td>
-                        <td title="voľné">31</td>
-                        <td class="blank"></td>
-                    </tr>
+                <tr>
+                    <td class="blank"></td>
+                    <td class="blank"></td>
+                    <td class="blank"></td>
+                    <td title="voľné">1</td>
+                    <td title="voľné">2</td>
+                    <td title="voľné">3</td>
+                    <td title="voľné">4</td>
+                </tr>
+                <tr>
+                    <td title="voľné">5</td>
+                    <td title="voľné">6</td>
+                    <td title="voľné">7</td>
+                    <td title="voľné">8</td>
+                    <td title="voľné">9</td>
+                    <td title="voľné">10</td>
+                    <td title="voľné">11</td>
+                </tr>
+                <tr>
+                    <td title="voľné">12</td>
+                    <td title="voľné">13</td>
+                    <td title="voľné">14</td>
+                    <td title="voľné">15</td>
+                    <td title="voľné">16</td>
+                    <td title="voľné">17</td>
+                    <td title="voľné">18</td>
+                </tr>
+                <tr>
+                    <td class="busy" title="obsadené">19</td>
+                    <td class="busy" title="obsadené">20</td>
+                    <td class="busy" title="obsadené">21</td>
+                    <td title="voľné">22</td>
+                    <td class="selected" title="vybrané">23</td>
+                    <td class="selected" title="vybrané">24</td>
+                    <td class="selected" title="vybrané">25</td>
+                </tr>
+                <tr>
+                    <td title="voľné">26</td>
+                    <td class="busy" title="obsadené">27</td>
+                    <td class="busy" title="obsadené">28</td>
+                    <td class="busy" title="obsadené">29</td>
+                    <td title="voľné">30</td>
+                    <td title="voľné">31</td>
+                    <td class="blank"></td>
+                </tr>
                 </tbody>
             </table>
             <ul class="legend">
@@ -143,25 +140,28 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
             <h2>Rezervácia vybavenia</h2>
             <p class="price"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</p>
             <p class="note"><?= e($item->getName()) ?></p>
-            <form action="#">
+            <!-- Formulár s priebežným výpočtom ceny (obsluhuje public/js/reservation.js) -->
+            <form action="#" id="reservation-form"
+                  data-price-per-day="<?= e($item->getPricePerDay()) ?>"
+                  data-available="<?= $item->getStatus() === 'available' ? '1' : '0' ?>">
                 <div class="form-row">
-                    <label>Dátum od (vrátane)
-                        <input type="date" value="2026-10-23">
+                    <label for="date-from">Dátum od (vrátane)
+                        <input type="date" id="date-from">
                     </label>
-                    <label>Dátum do (vrátane)
-                        <input type="date" value="2026-10-25">
+                    <label for="date-to">Dátum do (vrátane)
+                        <input type="date" id="date-to">
                     </label>
                 </div>
                 <label>Poznámka (nepovinné)
                     <textarea rows="3" placeholder="Napr. čas vyzdvihnutia alebo otázka…"></textarea>
                 </label>
-                <div class="status-ok" role="status">
-                    <strong>&#10003; Voľné v zvolenom termíne</strong>
-                    23.&ndash;25. 10. 2026 &middot; 3 dni vrátane začiatku a konca. Dostupnosť sa overuje pri zmene dátumov.
+                <div class="status-ok" role="status" id="reservation-status">
+                    <strong>Vyberte termín prenájmu</strong>
+                    Zvoľte dátum od a dátum do, cena sa vypočíta automaticky.
                 </div>
-                <p class="price-row"><span><?= $days ?> dni &times; <?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</span><span><?= e($item->getFormattedPrice($days)) ?>&nbsp;&euro;</span></p>
-                <p class="price-row price-total"><span>Celková cena</span><strong><?= e($item->getFormattedPrice($days)) ?>&nbsp;&euro;</strong></p>
-                <button type="submit" class="btn btn-primary btn-block">Rezervovať</button>
+                <p class="price-row"><span id="price-days-text">0 dní &times; <?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</span><span id="price-days-total">&ndash;</span></p>
+                <p class="price-row price-total"><span>Celková cena</span><strong id="price-total">&ndash;</strong></p>
+                <button type="submit" class="btn btn-primary btn-block" id="reservation-submit" disabled>Rezervovať</button>
             </form>
             <p class="note">Po odoslaní čaká rezervácia na schválenie správcom. Prevzatie a vrátenie: Žilina.</p>
             <hr>
@@ -173,21 +173,21 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
             <p class="note">Ilustračná predpoveď &middot; nejde o živé údaje</p>
             <table class="weather">
                 <tbody>
-                    <tr>
-                        <th>Pi 23. 10.</th>
-                        <td>Polojasno</td>
-                        <td>14 / 7&nbsp;&deg;C</td>
-                    </tr>
-                    <tr>
-                        <th>So 24. 10.</th>
-                        <td>Oblačno</td>
-                        <td>13 / 6&nbsp;&deg;C</td>
-                    </tr>
-                    <tr>
-                        <th>Ne 25. 10.</th>
-                        <td>Slabý dážď</td>
-                        <td>12 / 8&nbsp;&deg;C</td>
-                    </tr>
+                <tr>
+                    <th>Pi 23. 10.</th>
+                    <td>Polojasno</td>
+                    <td>14 / 7&nbsp;&deg;C</td>
+                </tr>
+                <tr>
+                    <th>So 24. 10.</th>
+                    <td>Oblačno</td>
+                    <td>13 / 6&nbsp;&deg;C</td>
+                </tr>
+                <tr>
+                    <th>Ne 25. 10.</th>
+                    <td>Slabý dážď</td>
+                    <td>12 / 8&nbsp;&deg;C</td>
+                </tr>
                 </tbody>
             </table>
             <p class="note">Teplota cez deň / v noci. Pred výletom si overte aktuálne počasie.</p>
@@ -227,3 +227,5 @@ $days = 3; // ukážkový termín 23.–25. 10. (kalendár a formulár sú zatia
     </div>
     <a class="btn" href="#">Zobraziť všetky recenzie (12)</a>
 </section>
+
+<script src="<?= $link->asset('js/reservation.js') ?>?v=<?= filemtime(__DIR__ . '/../../../public/js/reservation.js') ?>"></script>

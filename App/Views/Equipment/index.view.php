@@ -12,8 +12,48 @@
 <?php if (empty($items)) { ?>
     <p class="note">V katalógu zatiaľ nie je žiadne vybavenie.</p>
 <?php } else { ?>
-    <table class="items-table">
-        <caption class="note">Počet záznamov: <?= count($items) ?></caption>
+    <!-- Filtrovanie a triedenie katalógu (obsluhuje public/js/catalog.js) -->
+    <form class="card" id="catalog-filter" action="#">
+        <div class="form-row">
+            <label for="filter-search">Hľadať v názve
+                <input type="search" id="filter-search" placeholder="Napr. Trek">
+            </label>
+            <label for="filter-category">Kategória
+                <select id="filter-category">
+                    <option value="">Všetky kategórie</option>
+                    <?php foreach ($categories as $category) { ?>
+                        <option value="<?= $category->getId() ?>"><?= e($category->getName()) ?></option>
+                    <?php } ?>
+                </select>
+            </label>
+            <label for="filter-status">Stav
+                <select id="filter-status">
+                    <option value="">Všetky stavy</option>
+                    <?php foreach (\App\Models\Equipment::STATUSES as $value => $label) { ?>
+                        <option value="<?= e($value) ?>"><?= e($label) ?></option>
+                    <?php } ?>
+                </select>
+            </label>
+        </div>
+        <div class="form-row">
+            <label for="filter-price">Maximálna cena za deň (&euro;)
+                <input type="number" id="filter-price" min="0" step="any" placeholder="Napr. 20">
+            </label>
+            <label for="filter-sort">Zoradiť podľa
+                <select id="filter-sort">
+                    <option value="name-asc">Názov (A &rarr; Z)</option>
+                    <option value="name-desc">Názov (Z &rarr; A)</option>
+                    <option value="price-asc">Cena (od najlacnejšieho)</option>
+                    <option value="price-desc">Cena (od najdrahšieho)</option>
+                    <option value="category-asc">Kategória (A &rarr; Z)</option>
+                </select>
+            </label>
+        </div>
+        <button type="button" class="btn btn-sm" id="filter-reset">Zrušiť filtre</button>
+    </form>
+
+    <table class="items-table" id="catalog-table">
+        <caption class="note" id="catalog-counter">Zobrazených záznamov: <?= count($items) ?> z <?= count($items) ?></caption>
         <thead>
         <tr>
             <th>Názov</th>
@@ -25,7 +65,11 @@
         </thead>
         <tbody>
         <?php foreach ($items as $item) { ?>
-            <tr>
+            <tr data-name="<?= e($item->getName()) ?>"
+                data-category-id="<?= $item->getCategoryId() ?>"
+                data-category="<?= e($categories[$item->getCategoryId()]->getName()) ?>"
+                data-price="<?= e($item->getPricePerDay()) ?>"
+                data-status="<?= e($item->getStatus()) ?>">
                 <td data-label="Názov"><strong><?= e($item->getName()) ?></strong></td>
                 <td data-label="Kategória"><?= e($categories[$item->getCategoryId()]->getName()) ?></td>
                 <td data-label="Cena za deň"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro;</td>
@@ -46,4 +90,6 @@
         <?php } ?>
         </tbody>
     </table>
+    <p class="note" id="catalog-empty" hidden>Žiadne vybavenie nezodpovedá zvoleným filtrom.</p>
+    <script src="<?= $link->asset('js/catalog.js') ?>?v=<?= filemtime(__DIR__ . '/../../../public/js/catalog.js') ?>"></script>
 <?php } ?>
