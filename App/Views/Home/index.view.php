@@ -3,6 +3,9 @@
 /** @var \App\Models\Equipment[] $newest */
 /** @var \App\Models\Category[] $categories category id => Category */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
 <section class="hero">
     <h1>Požičovňa športového vybavenia</h1>
@@ -10,7 +13,9 @@
         Prehľad dostupnosti a ceny nájdete priamo pri každom vybavení.</p>
     <div class="hero-actions">
         <a class="btn btn-primary" href="<?= $link->url('equipment.index') ?>">Prezrieť katalóg</a>
-        <a class="btn" href="<?= $link->url('equipment.add') ?>">Pridať vybavenie</a>
+        <?php if ($isAdmin) { ?>
+            <a class="btn" href="<?= $link->url('equipment.add') ?>">Pridať vybavenie</a>
+        <?php } ?>
     </div>
 </section>
 
@@ -22,7 +27,10 @@
 
     <?php if (empty($newest)) { ?>
         <p class="note">Zatiaľ nie je pridané žiadne dostupné vybavenie.
-            <a href="<?= $link->url('equipment.add') ?>">Pridať prvé vybavenie</a></p>
+            <?php if ($isAdmin) { ?>
+                <a href="<?= $link->url('equipment.add') ?>">Pridať prvé vybavenie</a>
+            <?php } ?>
+        </p>
     <?php } else { ?>
         <div class="card-grid">
             <?php foreach ($newest as $item) { ?>

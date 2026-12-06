@@ -7,14 +7,18 @@
 // Aktuálny kontrolér a akcia (na zvýraznenie položky v menu)
 $currentController = strtolower($_GET['c'] ?? 'home');
 
-// Položky hlavného menu: [popis, cieľ pre $link->url(), kontrolér pre zvýraznenie, CSS trieda odkazu]
-// "Moje rezervácie" a "Admin" zatiaľ nemajú vlastnú stránku, preto vedú na úvodnú stránku.
+$isLoggedIn = $user->isLoggedIn();
+$isAdmin = $isLoggedIn && $user->isAdmin();
+
+// Položky hlavného menu: [popis, cieľ pre $link->url(), kontrolér pre zvýraznenie, CSS trieda odkazu, zobraziť?]
+// Položky podľa oprávnení sa zobrazujú len tým, ktorí na ne majú nárok (samotná ochrana je na serveri v kontroléroch).
+// "Moje rezervácie" zatiaľ nemajú vlastnú stránku, preto vedú na úvodnú stránku.
 $menu = [
-    ['Domov', 'home.index', 'home', ''],
-    ['Katalóg vybavenia', 'equipment.index', 'equipment', ''],
-    ['Kategórie', 'category.index', 'category', ''],
-    ['Moje rezervácie', 'home.index', null, ''],
-    ['Admin', 'home.index', null, 'muted'],
+        ['Domov', 'home.index', 'home', '', true],
+        ['Katalóg vybavenia', 'equipment.index', 'equipment', '', true],
+        ['Kategórie', 'category.index', 'category', '', true],
+        ['Moje rezervácie', 'home.index', null, '', $isLoggedIn],
+        ['Admin', 'admin.index', 'admin', 'muted', $isAdmin],
 ];
 ?>
 <!DOCTYPE html>
@@ -38,7 +42,10 @@ $menu = [
         <label for="nav-toggle" class="nav-burger">&#9776; Menu</label>
         <nav class="main-nav" aria-label="Hlavné menu">
             <ul>
-                <?php foreach ($menu as [$label, $target, $controller, $cssClass]) {
+                <?php foreach ($menu as [$label, $target, $controller, $cssClass, $visible]) {
+                    if (!$visible) {
+                        continue;
+                    }
                     $attributes = $cssClass !== '' ? ' class="' . $cssClass . '"' : '';
                     if ($controller !== null && $controller === $currentController) {
                         $attributes .= ' aria-current="page"';
@@ -49,8 +56,13 @@ $menu = [
             </ul>
         </nav>
         <div class="user-box">
-            <strong>Jana Nováková &#9662;</strong>
-            <span class="note">Zákazník &middot; Môj profil &middot; <a href="<?= $link->url('home.index') ?>">Odhlásiť sa</a></span>
+            <?php if ($isLoggedIn) { ?>
+                <strong><?= e($user->getName()) ?></strong>
+                <span class="note"><?= e($user->getRoleLabel()) ?> &middot; <a href="<?= $link->url('auth.logout') ?>">Odhlásiť sa</a></span>
+            <?php } else { ?>
+                <strong>Návštevník</strong>
+                <span class="note"><a href="<?= $link->url('auth.login') ?>">Prihlásiť sa</a> &middot; <a href="<?= $link->url('auth.register') ?>">Registrovať sa</a></span>
+            <?php } ?>
         </div>
     </div>
 </header>

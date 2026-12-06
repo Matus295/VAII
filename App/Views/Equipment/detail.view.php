@@ -4,6 +4,8 @@
 /** @var \App\Models\Equipment $item */
 /** @var \App\Models\Category|null $category */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+$canReserve = $user->isLoggedIn();
 ?>
 <nav class="breadcrumb" aria-label="Omrvinková navigácia">
     <ol>
@@ -140,29 +142,38 @@
             <h2>Rezervácia vybavenia</h2>
             <p class="price"><?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</p>
             <p class="note"><?= e($item->getName()) ?></p>
-            <!-- Formulár s priebežným výpočtom ceny (obsluhuje public/js/reservation.js) -->
-            <form action="#" id="reservation-form"
-                  data-price-per-day="<?= e($item->getPricePerDay()) ?>"
-                  data-available="<?= $item->getStatus() === 'available' ? '1' : '0' ?>">
-                <div class="form-row">
-                    <label for="date-from">Dátum od (vrátane)
-                        <input type="date" id="date-from">
+            <?php if ($canReserve) { ?>
+                <!-- Formulár s priebežným výpočtom ceny (obsluhuje public/js/reservation.js) -->
+                <form action="#" id="reservation-form"
+                      data-price-per-day="<?= e($item->getPricePerDay()) ?>"
+                      data-available="<?= $item->getStatus() === 'available' ? '1' : '0' ?>">
+                    <div class="form-row">
+                        <label for="date-from">Dátum od (vrátane)
+                            <input type="date" id="date-from">
+                        </label>
+                        <label for="date-to">Dátum do (vrátane)
+                            <input type="date" id="date-to">
+                        </label>
+                    </div>
+                    <label>Poznámka (nepovinné)
+                        <textarea rows="3" placeholder="Napr. čas vyzdvihnutia alebo otázka…"></textarea>
                     </label>
-                    <label for="date-to">Dátum do (vrátane)
-                        <input type="date" id="date-to">
-                    </label>
+                    <div class="status-ok" role="status" id="reservation-status">
+                        <strong>Vyberte termín prenájmu</strong>
+                        Zvoľte dátum od a dátum do, cena sa vypočíta automaticky.
+                    </div>
+                    <p class="price-row"><span id="price-days-text">0 dní &times; <?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</span><span id="price-days-total">&ndash;</span></p>
+                    <p class="price-row price-total"><span>Celková cena</span><strong id="price-total">&ndash;</strong></p>
+                    <button type="submit" class="btn btn-primary btn-block" id="reservation-submit" disabled>Rezervovať</button>
+                </form>
+            <?php } else { ?>
+                <div class="status-ok" role="status">
+                    <strong>Pre rezerváciu sa prihláste</strong>
+                    Rezervovať môže iba prihlásený zákazník.
                 </div>
-                <label>Poznámka (nepovinné)
-                    <textarea rows="3" placeholder="Napr. čas vyzdvihnutia alebo otázka…"></textarea>
-                </label>
-                <div class="status-ok" role="status" id="reservation-status">
-                    <strong>Vyberte termín prenájmu</strong>
-                    Zvoľte dátum od a dátum do, cena sa vypočíta automaticky.
-                </div>
-                <p class="price-row"><span id="price-days-text">0 dní &times; <?= e($item->getFormattedPrice()) ?>&nbsp;&euro; / deň</span><span id="price-days-total">&ndash;</span></p>
-                <p class="price-row price-total"><span>Celková cena</span><strong id="price-total">&ndash;</strong></p>
-                <button type="submit" class="btn btn-primary btn-block" id="reservation-submit" disabled>Rezervovať</button>
-            </form>
+                <a class="btn btn-primary btn-block" href="<?= $link->url('auth.login') ?>">Prihlásiť sa</a>
+                <p class="note">Nemáte účet? <a href="<?= $link->url('auth.register') ?>">Zaregistrujte sa</a>.</p>
+            <?php } ?>
             <p class="note">Po odoslaní čaká rezervácia na schválenie správcom. Prevzatie a vrátenie: Žilina.</p>
             <hr>
             <p class="note">Rezervovať môže iba prihlásený zákazník.<br>Pri prekrývaní termínov alebo údržbe je rezervácia zablokovaná.</p>
@@ -228,4 +239,6 @@
     <a class="btn" href="#">Zobraziť všetky recenzie (12)</a>
 </section>
 
-<script src="<?= $link->asset('js/reservation.js') ?>?v=<?= filemtime(__DIR__ . '/../../../public/js/reservation.js') ?>"></script>
+<?php if ($canReserve) { ?>
+    <script src="<?= $link->asset('js/reservation.js') ?>?v=<?= filemtime(__DIR__ . '/../../../public/js/reservation.js') ?>"></script>
+<?php } ?>

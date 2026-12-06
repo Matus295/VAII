@@ -8,6 +8,7 @@ use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Auth\ChecksRole;
 
 /**
  * Class EquipmentController
@@ -17,12 +18,20 @@ use Framework\Http\Responses\Response;
  */
 class EquipmentController extends BaseController
 {
+    use ChecksRole;
+
     /**
-     * All actions of this controller are available to every user (login is not part of this task).
+     * Authorization: browsing (list and detail) is public, every other action (add, edit, save, delete)
+     * is allowed only to the admin. Actions that are not listed are admin-only too (deny by default).
+     * The check is done on the server, so it works even when the URL is typed directly.
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        if (in_array($action, ['index', 'detail'], true)) {
+            return true;
+        }
+
+        return $this->isAdmin();
     }
 
     /**

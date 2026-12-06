@@ -72,6 +72,31 @@ Zákazník si v aplikácii prezerá ponuku, filtruje ju podľa kategórie a ceny
 - responzívny dizajn (Bootstrap + aspoň 20 vlastných CSS pravidiel), aspoň 50 riadkov JS
 - docker spustenie s importom ukážkových dát (SQL seed)
 
+## Autentifikácia a autorizácia
+
+Aplikácia používa autentifikačný mechanizmus frameworku Vaííčko: vlastný `App\Auth\DbAuthenticator` (potomok `SessionAuthenticator`) overuje používateľov v tabuľke `users`. Je nastavený v `App\Configuration::AUTH_CLASS`.
+
+- **Prihlásenie** (`?c=auth&a=login`), **registrácia** (`?c=auth&a=register`) a **odhlásenie** (`?c=auth&a=logout`).
+- **Heslá** sa ukladajú iba ako hash (`password_hash`, bcrypt), overujú sa cez `password_verify`. Po prihlásení sa vygeneruje nové ID session.
+- **Registrácia** vždy vytvorí rolu `customer`; rolu nie je možné poslať z formulára.
+- **Autorizácia** sa kontroluje na serveri v metóde `authorize()` jednotlivých kontrolérov (nielen skrytím tlačidiel). Neprihlásený používateľ je presmerovaný na prihlásenie, prihlásený bez oprávnenia dostane 403.
+
+| Časť aplikácie | Návštevník | Zákazník (`customer`) | Správca (`admin`) |
+|---|---|---|---|
+| Domov, katalóg, detail vybavenia, kategórie (čítanie) | áno | áno | áno |
+| Formulár rezervácie (výpočet ceny) na detaile | nie | áno | áno |
+| Pridať / upraviť / zmazať vybavenie a kategóriu | nie | nie | áno |
+| Administrácia (`?c=admin`) | nie | nie | áno |
+
+### Testovacie účty
+
+Účty sú v `docker/sql/users.sql` a naimportujú sa pri prvom spustení Dockeru. Heslá sú len testovacie.
+
+| Rola | E-mail (prihlasovacie meno) | Heslo |
+|---|---|---|
+| Správca (`admin`) | `admin@gearrent.sk` | `Admin123!` |
+| Zákazník (`customer`) | `zakaznik@gearrent.sk` | `Zakaznik123!` |
+
 **Rozširujúce**
 - externé API: predpoveď počasia (Open-Meteo) na detaile vybavenia pre vonkajšie aktivity
 - HTML5 API: Geolocation alebo Drag & Drop pri nahrávaní fotiek

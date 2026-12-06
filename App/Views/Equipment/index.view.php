@@ -3,10 +3,16 @@
 /** @var \App\Models\Equipment[] $items */
 /** @var \App\Models\Category[] $categories category id => Category */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+
+// Tlačidlá na úpravu dát vidí len admin (oprávnenie sa kontroluje aj na serveri v EquipmentController)
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
     <div class="page-header">
         <h1>Katalóg vybavenia</h1>
-        <a class="btn btn-primary" href="<?= $link->url('equipment.add') ?>">Pridať vybavenie</a>
+        <?php if ($isAdmin) { ?>
+            <a class="btn btn-primary" href="<?= $link->url('equipment.add') ?>">Pridať vybavenie</a>
+        <?php } ?>
     </div>
 
 <?php if (empty($items)) { ?>
@@ -79,11 +85,13 @@
                 <td data-label="Akcie">
                     <div class="actions">
                         <a class="btn btn-sm" href="<?= $link->url('equipment.detail', ['id' => $item->getId()]) ?>">Detail</a>
-                        <a class="btn btn-sm" href="<?= $link->url('equipment.edit', ['id' => $item->getId()]) ?>">Upraviť</a>
-                        <form action="<?= $link->url('equipment.delete') ?>" method="post">
-                            <input type="hidden" name="id" value="<?= $item->getId() ?>">
-                            <button type="submit" class="btn btn-sm">Zmazať</button>
-                        </form>
+                        <?php if ($isAdmin) { ?>
+                            <a class="btn btn-sm" href="<?= $link->url('equipment.edit', ['id' => $item->getId()]) ?>">Upraviť</a>
+                            <form action="<?= $link->url('equipment.delete') ?>" method="post">
+                                <input type="hidden" name="id" value="<?= $item->getId() ?>">
+                                <button type="submit" class="btn btn-sm">Zmazať</button>
+                            </form>
+                        <?php } ?>
                     </div>
                 </td>
             </tr>

@@ -3,6 +3,9 @@
 /** @var \App\Models\Category $category */
 /** @var \App\Models\Equipment[] $items */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
     <nav class="breadcrumb" aria-label="Omrvinková navigácia">
         <ol>
@@ -14,10 +17,12 @@
 
     <div class="page-header">
         <h1><?= e($category->getName()) ?></h1>
-        <div class="actions">
-            <a class="btn" href="<?= $link->url('category.edit', ['id' => $category->getId()]) ?>">Upraviť kategóriu</a>
-            <a class="btn btn-primary" href="<?= $link->url('equipment.add', ['categoryId' => $category->getId()]) ?>">Pridať vybavenie do kategórie</a>
-        </div>
+        <?php if ($isAdmin) { ?>
+            <div class="actions">
+                <a class="btn" href="<?= $link->url('category.edit', ['id' => $category->getId()]) ?>">Upraviť kategóriu</a>
+                <a class="btn btn-primary" href="<?= $link->url('equipment.add', ['categoryId' => $category->getId()]) ?>">Pridať vybavenie do kategórie</a>
+            </div>
+        <?php } ?>
     </div>
 
 <?php if ($category->getDescription() !== null && $category->getDescription() !== '') { ?>
@@ -49,7 +54,9 @@
                 <td data-label="Akcie">
                     <div class="actions">
                         <a class="btn btn-sm" href="<?= $link->url('equipment.detail', ['id' => $item->getId()]) ?>">Detail</a>
-                        <a class="btn btn-sm" href="<?= $link->url('equipment.edit', ['id' => $item->getId()]) ?>">Zmeniť kategóriu</a>
+                        <?php if ($isAdmin) { ?>
+                            <a class="btn btn-sm" href="<?= $link->url('equipment.edit', ['id' => $item->getId()]) ?>">Zmeniť kategóriu</a>
+                        <?php } ?>
                     </div>
                 </td>
             </tr>
